@@ -10,7 +10,7 @@ class Generation {
   }
 
   String get displayName {
-    final regiones = {
+    final regions = {
       'i': 'Kanto',
       'ii': 'Johto',
       'iii': 'Hoenn',
@@ -21,8 +21,8 @@ class Generation {
       'viii': 'Galar',
       'ix': 'Paldea',
     };
-    final romano = name.split('-').last.toLowerCase();
-    return regiones[romano] ?? name;
+    final roman = name.split('-').last.toLowerCase();
+    return regions[roman] ?? name;
   }
 
   factory Generation.fromJson(Map<String, dynamic> json) {
@@ -33,7 +33,7 @@ class Generation {
   }
 
   String get regionImage {
-  final imagenes = {
+  final images = {
     'i': 'assets/images/150.png', //Mewtwo
     'ii': 'assets/images/250.png', //Ho-oh
     'iii': 'assets/images/384.png', //Rayquaza, mi favorito de esta lista
@@ -44,7 +44,7 @@ class Generation {
     'viii': 'assets/images/888_f2.png', //Zacian, corona? no se mucho de post alola
     'ix': 'assets/images/1007.png', //Koraedon
   };
-  final romano = name.split('-').last.toLowerCase();
-  return imagenes[romano] ?? 'assets/images/main.png'; //no tengo otra que haga esto XDDD
+  final roman = name.split('-').last.toLowerCase();
+  return images[roman] ?? 'assets/images/main.png'; //no tengo otra que haga esto XDDD
 }
 }

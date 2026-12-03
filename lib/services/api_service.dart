@@ -7,20 +7,6 @@ import '../models/pokemon_detail.dart';
 class PokeApiService {
   static const String baseUrl = 'https://pokeapi.co/api/v2';
 
-  Future<List<Pokemon>> getPokemonList({int limit = 20, int offset = 0}) async {
-    final response = await http.get(
-      Uri.parse('$baseUrl/pokemon?limit=$limit&offset=$offset'),
-    );
-
-    if (response.statusCode == 200) {
-      final data = jsonDecode(response.body);
-      final List results = data['results'];
-      return results.map((json) => Pokemon.fromJson(json)).toList();
-    } else {
-      throw Exception('Error al cargar la lista de Pokémon');
-    }
-  }
-
   Future<List<Object?>> getGenerations() async {
     final response = await http.get(
       Uri.parse('$baseUrl/generation?limit=9'),

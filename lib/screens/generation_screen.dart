@@ -57,7 +57,6 @@ class _GenerationScreenState extends State<GenerationScreen> {
           return RefreshIndicator(
             onRefresh: _reload,
             child: ListView.builder(
-              padding: const EdgeInsets.symmetric(vertical: 8),
               itemCount: pokemons.length,
               itemBuilder: (context, index) {
                 final pokemon = pokemons[index];

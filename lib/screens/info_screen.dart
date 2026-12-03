@@ -23,7 +23,7 @@ class InfoScreen extends StatelessWidget {
                 const SizedBox(width: 24),
                 _buildDeveloperCard(
                   context,
-                  'Ricardo Noriega', assetImage: 'assets/images/main.png'),
+                  'Ricardo Noriega', assetImage: 'assets/images/main.png'), //por alguna razon imgur dejaba de funcionar de la nada
               ],
             ),
             const SizedBox(height: 32),

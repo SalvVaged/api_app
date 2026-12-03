@@ -17,15 +17,12 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _generationsFuture = _service
-      .getGenerations()
-      .then((generations) => generations.cast<Generation>());
+    _generationsFuture = _service.getGenerations().then((generations) => generations.cast<Generation>());
   }
 
   Future<void> _reload() async {
     setState(() {
-        _generationsFuture = _service
-          .getGenerations()
+        _generationsFuture = _service.getGenerations()
           .then((generations) => generations.cast<Generation>());
     });
     await _generationsFuture;
