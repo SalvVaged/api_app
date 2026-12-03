@@ -1,4 +1,3 @@
-// En tu pokemon_detail.dart o en un archivo de utilidades
 const Map<String, String> typesES = {
   'normal': 'Normal',
   'fire': 'Fuego',
