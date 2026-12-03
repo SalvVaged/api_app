@@ -1,3 +1,4 @@
+
 # PokéVault
 
 Aplicación móvil de Flutter para explorar Pokémon por generación. Los datos se consultan desde [PokeAPI](https://pokeapi.co/) y la interfaz está en español.
@@ -9,6 +10,13 @@ Aplicación móvil de Flutter para explorar Pokémon por generación. Los datos 
 - Abre la ficha de un Pokémon para ver su imagen, tipos, descripción, altura, peso, estadísticas base y habilidades.
 - Muestra mensajes de carga y permite reintentar cuando falla una consulta.
 - Incluye una pantalla «Acerca de» con información del proyecto y sus desarrolladores.
+
+
+## Authors
+
+- [Ricardo Noriega](https://www.github.com/SalvVaged)
+- [Eduardo Hernández](https://www.github.com/Eduardoahs)
+
 
 ## Requisitos
 
@@ -30,3 +38,8 @@ Para comprobar el análisis estático:
 ```bash
 flutter analyze
 ```
+
+
+## APK
+
+https://drive.google.com/file/d/1xTNa2GtuU_oROpJSqySKjGZNS1Ayuoct/view?usp=sharing
