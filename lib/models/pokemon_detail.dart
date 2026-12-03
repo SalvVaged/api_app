@@ -1,3 +1,5 @@
+import '../utils/translations.dart';
+
 class PokemonDetail {
   final int id;
   final String name;
@@ -28,21 +30,22 @@ class PokemonDetail {
     Map<String, dynamic> species,
   ) {
     final typesList = (pokemon['types'] as List)
-        .map((t) => t['type']['name'] as String)
-        .toList();
+    .map((t) => typesES[t['type']['name']] ?? t['type']['name'] as String)
+    .toList();
 
     final stats = <String, int>{};
     for (final s in pokemon['stats']) {
-      stats[s['stat']['name']] = s['base_stat'];
-    }
-
+      final nombreIngles = s['stat']['name'] as String;
+      final nombreEspanol = statES[nombreIngles] ?? nombreIngles;
+      stats[nombreEspanol] = s['base_stat'];
+      }
     final abilitiesList = (pokemon['abilities'] as List)
         .map((a) => a['ability']['name'] as String)
         .toList();
 
     String desc = 'No description available.';
     for (final entry in species['flavor_text_entries']) {
-      if (entry['language']['name'] == 'en') {
+      if (entry['language']['name'] == 'es') {
         desc = (entry['flavor_text'] as String)
             .replaceAll('\n', ' ')
             .replaceAll('\f', ' ');
@@ -52,7 +55,7 @@ class PokemonDetail {
 
     String gen = 'Pokemon';
     for (final g in species['genera']) {
-      if (g['language']['name'] == 'en') {
+      if (g['language']['name'] == 'es') {
         gen = g['genus'];
         break;
       }
