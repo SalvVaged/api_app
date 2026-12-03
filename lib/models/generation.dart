@@ -45,6 +45,6 @@ class Generation {
     'ix': 'assets/images/1007.png', //Koraedon
   };
   final romano = name.split('-').last.toLowerCase();
-  return imagenes[romano] ?? 'assets/images/default.png';
+  return imagenes[romano] ?? 'assets/images/main.png'; //no tengo otra que haga esto XDDD
 }
 }
