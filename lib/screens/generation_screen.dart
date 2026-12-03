@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/generation.dart';
 import '../models/pokemon_model.dart';
 import '../services/api_service.dart';
+import '../themes/app_theme.dart';
 import '../widgets/pokemon_card.dart';
 
 class GenerationScreen extends StatefulWidget {
@@ -77,7 +78,7 @@ class _GenerationScreenState extends State<GenerationScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.cloud_off, size: 64, color: Colors.grey),
+          const Icon(Icons.cloud_off, size: 64, color: AppTheme.textLight),
           const SizedBox(height: 16),
           const Text('No se pudieron cargar los Pokémon'),
           const SizedBox(height: 16),

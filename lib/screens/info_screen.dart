@@ -19,15 +19,11 @@ class InfoScreen extends StatelessWidget {
               children: [
                 _buildDeveloperCard(
                   context,
-                  'Eduardo Hernández',
-                  'https://i.imgur.com/8Q2mX9r.png',
-                ),
+                  'Eduardo Hernández', showIcon: true),
                 const SizedBox(width: 24),
                 _buildDeveloperCard(
                   context,
-                  'Ricardo Noriega',
-                  'https://i.imgur.com/8Q2mX9r.png',
-                ),
+                  'Ricardo Noriega', assetImage: 'assets/images/main.png'),
               ],
             ),
             const SizedBox(height: 32),
@@ -38,14 +34,14 @@ class InfoScreen extends StatelessWidget {
                 child: Column(
                   children: [
                     Text(
-                      'PokéApp',
+                      'PokéVault',
                       style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                     ),
                     const SizedBox(height: 8),
                     const Text(
-                      'Aplicación móvil desarrollada como proyecto final para Programacion III.',
+                      'Aplicación móvil desarrollada como proyecto final sobre APIs para Programacion III.',
                       textAlign: TextAlign.center,
                     ),
                     const Divider(height: 32),
@@ -74,26 +70,22 @@ class InfoScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDeveloperCard(BuildContext context, String name, String imageUrl) {
+  Widget _buildDeveloperCard(
+    BuildContext context,
+    String name, {
+    String? assetImage,
+    bool showIcon = false,}) {
     return Column(
       children: [
         CircleAvatar(
-          radius: 50,
-          backgroundImage: NetworkImage(imageUrl),
+          radius: 40,
+          backgroundImage: assetImage != null ? AssetImage(assetImage) : null,
+          child: showIcon ? const Icon(Icons.person, size: 40) : null,
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
         Text(
           name,
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
-        ),
-        const Text(
-          'Desarrollador',
-          style: TextStyle(
-            fontSize: 12,
-            color: Colors.grey,
-          ),
+          style: Theme.of(context).textTheme.bodyMedium,
         ),
       ],
     );

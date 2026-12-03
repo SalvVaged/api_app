@@ -1,7 +1,7 @@
 import 'dart:convert';
-import 'package:api_app/models/generation.dart';
 import 'package:http/http.dart' as http;
 import '../models/pokemon_model.dart';
+import '../models/generation.dart';
 import '../models/pokemon_detail.dart';
 
 class PokeApiService {
@@ -21,7 +21,7 @@ class PokeApiService {
     }
   }
 
-  Future<List<Generation>> getGenerations() async {
+  Future<List<Object?>> getGenerations() async {
     final response = await http.get(
       Uri.parse('$baseUrl/generation?limit=9'),
     );
@@ -46,7 +46,7 @@ class PokeApiService {
       return species.map((json) {
         return Pokemon(
           name: json['name'],
-          url: json['url'].replaceAll('pokemon-species', 'pokemon'),
+          url: json['url'],
         );
       }).toList();
     } else {
@@ -54,19 +54,26 @@ class PokeApiService {
     }
   }
 
-  Future<PokemonDetail> getPokemonDetail(int id) async {
-    final responses = await Future.wait([
-      http.get(Uri.parse('$baseUrl/pokemon/$id')),
-      http.get(Uri.parse('$baseUrl/pokemon-species/$id')),
-    ]);
+  Future<PokemonDetail> getPokemonDetail(String idOrName) async {
+    final pokemonResponse = await http.get(
+      Uri.parse('$baseUrl/pokemon/$idOrName'),
+    );
 
-    if (responses[0].statusCode != 200 || responses[1].statusCode != 200) {
-      throw Exception('Error al cargar los detalles del Pokémon');
+    if (pokemonResponse.statusCode != 200) {
+      throw Exception('Error al cargar detalle del Pokémon');
     }
 
-    final pokemonJson = jsonDecode(responses[0].body) as Map<String, dynamic>;
-    final speciesJson = jsonDecode(responses[1].body) as Map<String, dynamic>;
+    final pokemonData = jsonDecode(pokemonResponse.body);
+    final id = pokemonData['id'];
+    final speciesResponse = await http.get(
+      Uri.parse('$baseUrl/pokemon-species/$id/'),
+    );
 
-    return PokemonDetail.fromJson(pokemonJson, speciesJson);
+    if (speciesResponse.statusCode != 200) {
+      throw Exception('Error al cargar la especie del Pokémon');
+    }
+
+    final speciesData = jsonDecode(speciesResponse.body);
+    return PokemonDetail.fromJson(pokemonData, speciesData);
   }
 }

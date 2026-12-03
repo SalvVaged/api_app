@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../screens/home_screen.dart';
-import '../placeholders/details_screen.dart';
-import '../placeholders/info_screen.dart';
+import '../screens/details_screen.dart';
+import '../screens/info_screen.dart';
 import '../models/pokemon_model.dart';
 import '../screens/generation_screen.dart';
 import '../models/generation.dart';

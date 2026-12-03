@@ -65,7 +65,7 @@ class PokemonDetail {
       id: pokemon['id'],
       name: pokemon['name'],
       imageUrl: image,
-      types: typesList,
+      types: typesList, 
       baseStats: stats,
       abilities: abilitiesList,
       height: (pokemon['height'] as num).toDouble(),

@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import '../models/pokemon_model.dart';
 import '../models/pokemon_detail.dart';
 import '../services/api_service.dart';
+import '../themes/app_theme.dart';
+import '../themes/type_colors.dart';
 
 class DetailsScreen extends StatefulWidget {
   final Pokemon pokemon;
@@ -18,7 +20,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
   @override
   void initState() {
     super.initState();
-    _futureDetail = _apiService.getPokemonDetail(int.parse(widget.pokemon.id));
+    _futureDetail = _apiService.getPokemonDetail(widget.pokemon.id);
   }
 
   @override
@@ -63,16 +65,33 @@ class _DetailsScreenState extends State<DetailsScreen> {
                   detail.genus,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontStyle: FontStyle.italic,
-                        color: Colors.grey[600],
+                        color: AppTheme.textLight,
                       ),
                 ),
                 const SizedBox(height: 16),
                 Wrap(
-                  spacing: 8,
-                  children: detail.types
-                      .map((type) => Chip(label: Text(type.toUpperCase())))
-                      .toList(),
-                ),
+  spacing: 8,
+  runSpacing: 8,
+  children: detail.types.map((type) {
+    final color = typeColors(type);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.2),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: color, width: 1.5),
+      ),
+      child: Text(
+        type.toUpperCase(),
+        style: TextStyle(
+          color: color,
+          fontWeight: FontWeight.bold,
+          fontSize: 12,
+        ),
+      ),
+    );
+  }).toList(),
+),
                 const SizedBox(height: 20),
                 Text(
                   detail.description,
@@ -152,7 +171,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
           style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.bold,
-            color: Colors.grey,
+            color: AppTheme.textLight,
           ),
         ),
         Text(

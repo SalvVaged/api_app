@@ -3,7 +3,7 @@ class Pokemon {
   final String url;
 
   Pokemon({required this.name, required this.url});
-
+  
   String get id {
     final partes = url.split('/');
     return partes[partes.length - 2];

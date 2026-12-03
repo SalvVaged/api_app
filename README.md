@@ -1,17 +1,32 @@
-# api_app
+# PokéVault
 
-A new Flutter project.
+Aplicación móvil de Flutter para explorar Pokémon por generación. Los datos se consultan desde [PokeAPI](https://pokeapi.co/) y la interfaz está en español.
 
-## Getting Started
+## Funcionalidades
 
-This project is a starting point for a Flutter application.
+- Consulta las nueve generaciones y muestra una imagen de un Pokémon representativo para cada una.
+- Explora los Pokémon de una generación y actualiza las listas deslizando hacia abajo.
+- Abre la ficha de un Pokémon para ver su imagen, tipos, descripción, altura, peso, estadísticas base y habilidades.
+- Muestra mensajes de carga y permite reintentar cuando falla una consulta.
+- Incluye una pantalla «Acerca de» con información del proyecto y sus desarrolladores.
 
-A few resources to get you started if this is your first Flutter project:
+## Requisitos
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Flutter instalado y configurado.
+- Una versión de Dart compatible con la restricción `^3.14.0` de `pubspec.yaml`.
+- Conexión a Internet para consultar PokeAPI y cargar las imágenes remotas de Pokémon.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Ejecutar el proyecto
+
+Desde la raíz del repositorio:
+
+```bash
+flutter pub get
+flutter run
+```
+
+Para comprobar el análisis estático:
+
+```bash
+flutter analyze
+```

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../models/generation.dart';
 import '../services/api_service.dart';
+import '../themes/app_theme.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -16,12 +17,16 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _generationsFuture = _service.getGenerations();
+    _generationsFuture = _service
+      .getGenerations()
+      .then((generations) => generations.cast<Generation>());
   }
 
   Future<void> _reload() async {
     setState(() {
-      _generationsFuture = _service.getGenerations();
+        _generationsFuture = _service
+          .getGenerations()
+          .then((generations) => generations.cast<Generation>());
     });
     await _generationsFuture;
   }
@@ -78,11 +83,8 @@ class _HomeScreenState extends State<HomeScreen> {
             margin: const EdgeInsets.only(bottom: 12),
             child: ListTile(
               leading: CircleAvatar(
-                backgroundColor: Colors.red.shade100, //hay que hacer el apptheme
-                child: Text(
-                  gen.id,
-                  style: const TextStyle(fontWeight: FontWeight.bold),
-                ),
+                backgroundColor: Colors.transparent,
+                backgroundImage: AssetImage(gen.regionImage),
               ),
               title: Text(
                 gen.displayName,
@@ -105,7 +107,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.cloud_off, size: 64, color: Colors.grey),
+            const Icon(Icons.cloud_off, size: 64, color: AppTheme.textLight),
             const SizedBox(height: 16),
             const Text(
               'No se pudo cargar la Pokédex',
